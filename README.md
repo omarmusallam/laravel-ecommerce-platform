@@ -1,66 +1,109 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel E-commerce Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A full-featured, multilingual e-commerce web application built with **Laravel 9**. It covers the complete shopping journey, from product discovery to secure online payment and delivery tracking, with a separate administration dashboard and a token-secured REST API.
 
-## About Laravel
+> Portfolio project by **Omar Abo Musallam**, Laravel backend developer.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Highlights
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **End-to-end shopping flow**: product catalogue, product pages by slug, cart, checkout and order tracking.
+- **Online payments with Stripe**: Payment Intents, a return/confirmation step, and a dedicated **Stripe webhook endpoint** for server-side payment confirmation.
+- **Strong authentication** with Laravel Fortify: registration, email verification, password confirmation and **two-factor authentication (2FA)**.
+- **Social login** with Google and Facebook (Laravel Socialite).
+- **Multilingual storefront** using localized URL prefixes (mcamara/laravel-localization).
+- **Multi-currency display** with a currency converter.
+- **Separate admin area** protected by its own `admin` guard.
+- **REST API** secured with **Laravel Sanctum** personal access tokens.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Features
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### Storefront
+- Home page, product listing and product details (`/products/{slug}`)
+- Shopping cart (full resource controller)
+- Authenticated checkout that creates orders
+- Order details page and order payment page
+- User registration and profile management
+- Currency switcher
+- About, FAQ and Contact pages (contact form sends email)
+- On-the-fly image resizing route (`images/{disk}/{width}x{height}/{image}`) using Intervention Image
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Payments
+- Stripe **Payment Intent** creation per order
+- Payment return/confirmation flow
+- Stripe **webhook** handler (`POST /stripe/webhook`) for reliable payment status updates
 
-## Laravel Sponsors
+### Admin dashboard (`/admin/dashboard`, `auth:admin`)
+- Dashboard home with an **orders chart**
+- CRUD management for **categories, stores, products, orders, roles, admins, users and settings**
+- **Soft deletes** for categories with trash, restore and permanent delete
+- **Import / export products** via Excel (maatwebsite/excel)
+- **Printable orders**
+- In-app **notifications** with mark-as-read
+- Admin profile management
+- SMS sending via Vonage (admin only)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+### REST API (`/api`)
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/auth/access-tokens` | Issue a Sanctum access token (guests) |
+| `DELETE` | `/api/auth/access-tokens/{token?}` | Revoke the current or a given token |
+| `GET` | `/api/user` | Authenticated user profile |
+| `GET/POST/PUT/DELETE` | `/api/products` | Products resource |
+| `GET` / `PUT` | `/api/deliveries/{delivery}` | Read and update delivery status |
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+## Tech Stack
 
-## Contributing
+| Layer | Technologies |
+|---|---|
+| Backend | PHP 8, Laravel 9 |
+| Auth & security | Laravel Fortify (2FA, email verification), Laravel Sanctum, Laravel Socialite |
+| Payments | Stripe PHP SDK (Payment Intents, webhooks) |
+| Admin UI | Livewire, Yajra DataTables, Laravel Charts |
+| Files & documents | Intervention Image, Laravel DomPDF, Maatwebsite Excel |
+| Real-time & messaging | Pusher, Vonage SMS notifications |
+| Localization | mcamara/laravel-localization, Symfony Intl |
+| Database | MySQL |
+| Testing & quality | PHPUnit, Laravel Pint |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Getting Started
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+git clone https://github.com/omarmusallam/laravel-ecommerce-platform.git
+cd laravel-ecommerce-platform
+composer install
+npm install && npm run build
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan storage:link
+php artisan serve
+```
 
-## Security Vulnerabilities
+Then configure your own credentials in `.env` for the database, Stripe, social login providers, Pusher and Vonage before using those features.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## Project Structure (overview)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```
+app/Http/Controllers/Front      Storefront: home, products, cart, checkout, orders, payments, profile
+app/Http/Controllers/Api        REST API: access tokens, products, deliveries
+routes/web.php                  Storefront, payments and webhook routes
+routes/dashboard.php            Admin routes (auth:admin)
+routes/api.php                  Sanctum-protected API
+```
+
+---
+
+## Author
+
+**Omar Abo Musallam**, Laravel Backend Developer, Gaza, Palestine
+GitHub: [@omarmusallam](https://github.com/omarmusallam) · LinkedIn: [omar-musallam](https://www.linkedin.com/in/omar-musallam/)
